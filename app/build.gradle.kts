@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.productsstrore"
+    namespace = "com.example.productsStore"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.productsstrore"
+        applicationId = "com.example.productsStore"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
@@ -71,4 +71,8 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.koroutines)
+
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }

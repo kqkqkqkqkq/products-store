@@ -6,7 +6,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.example.productsstrore.R
+import com.example.productsStore.R
 
 val jetbrainsMono = FontFamily(
     Font(R.font.jetbrains_mono_light, FontWeight.Light),

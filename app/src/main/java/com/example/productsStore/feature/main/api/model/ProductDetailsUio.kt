@@ -1,0 +1,12 @@
+package com.example.productsStore.feature.main.api.model
+
+data class ProductDetailsUio(
+    val id: Long,
+    val description: String,
+    val rating: Double,
+    val price: Double,
+    val weight: Double,
+    val availabilityStatus: String,
+    val warrantyInformation: String,
+    val images: List<String>,
+)

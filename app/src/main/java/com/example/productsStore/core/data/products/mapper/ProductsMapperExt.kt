@@ -1,0 +1,34 @@
+package com.example.productsStore.core.data.products.mapper
+
+import com.example.productsStore.core.api.products.schema.ProductDetailsDto
+import com.example.productsStore.core.api.products.schema.ProductShortDto
+import com.example.productsStore.core.api.products.schema.ProductsPageDto
+import com.example.productsStore.domain.model.ProductDetails
+import com.example.productsStore.domain.model.ProductShort
+import com.example.productsStore.domain.model.ProductsPage
+
+internal fun ProductDetailsDto.toProductDetails() = ProductDetails(
+    id = id,
+    description = description,
+    rating = rating,
+    price = price,
+    weight = weight,
+    availabilityStatus = availabilityStatus,
+    warrantyInformation = warrantyInformation,
+    images = images,
+)
+
+internal fun ProductShortDto.toProductShort() = ProductShort(
+    id = id,
+    title = title,
+    price = price,
+    brand = brand,
+    images = images,
+)
+
+internal fun ProductsPageDto.toProductsPage() = ProductsPage(
+    products = products.map { it.toProductShort() },
+    total = total,
+    skip = skip,
+    limit = limit,
+)
