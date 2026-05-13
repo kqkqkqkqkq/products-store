@@ -8,7 +8,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.productsStore.feature.details.DetailsScreen
-import com.example.productsStore.feature.main.MainScreen
+import com.example.productsStore.feature.main.impl.MainScreen
 
 @Composable
 fun NavigationRoot() {

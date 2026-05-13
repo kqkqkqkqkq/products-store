@@ -17,6 +17,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+
+        buildConfigField("String", "PRODUCTS_API_BASE_URL", "\"https://dummyjson.com/\"")
     }
 
     buildTypes {
