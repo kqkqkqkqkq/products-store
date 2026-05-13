@@ -22,7 +22,7 @@ fun EmptyDetails() {
     ) {
         Text(
             text = stringResource(R.string.empty_details),
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

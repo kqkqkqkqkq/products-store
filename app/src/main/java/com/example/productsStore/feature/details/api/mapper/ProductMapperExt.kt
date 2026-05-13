@@ -5,6 +5,7 @@ import com.example.productsStore.feature.details.api.model.ProductDetailsUio
 
 internal fun ProductDetails.toProductDetailsUio() = ProductDetailsUio(
     id = requireNotNull(id),
+    title = title.orEmpty(),
     description = description.orEmpty(),
     rating = rating ?: 0.0,
     price = price ?: 0.0,

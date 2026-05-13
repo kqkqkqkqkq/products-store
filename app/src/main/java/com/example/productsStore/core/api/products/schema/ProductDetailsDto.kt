@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ProductDetailsDto(
     @SerialName("id") val id: Long? = null,
+    @SerialName("title") val title: String? = null,
     @SerialName("description") val description: String? = null,
     @SerialName("rating") val rating: Double? = null,
     @SerialName("price") val price: Double? = null,

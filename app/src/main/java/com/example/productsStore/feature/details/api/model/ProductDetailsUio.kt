@@ -2,6 +2,7 @@ package com.example.productsStore.feature.details.api.model
 
 data class ProductDetailsUio(
     val id: Long,
+    val title: String,
     val description: String,
     val rating: Double,
     val price: Double,

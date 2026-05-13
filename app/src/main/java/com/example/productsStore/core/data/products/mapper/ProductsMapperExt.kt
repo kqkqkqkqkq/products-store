@@ -9,6 +9,7 @@ import com.example.productsStore.domain.model.ProductsPage
 
 internal fun ProductDetailsDto.toProductDetails() = ProductDetails(
     id = id,
+    title = title,
     description = description,
     rating = rating,
     price = price,

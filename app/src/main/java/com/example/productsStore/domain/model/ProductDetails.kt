@@ -1,9 +1,8 @@
 package com.example.productsStore.domain.model
 
-import kotlinx.serialization.SerialName
-
 data class ProductDetails(
     val id: Long?,
+    val title: String?,
     val description: String?,
     val rating: Double?,
     val price: Double?,

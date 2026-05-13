@@ -26,9 +26,9 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun MainScreen(
-    viewModel: MainViewModel = koinViewModel(),
     navigateToDetails: (Long) -> Unit,
 ) {
+    val viewModel: MainViewModel = koinViewModel()
     MainScreenUi(viewModel, navigateToDetails)
 }
 

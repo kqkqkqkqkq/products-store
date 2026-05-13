@@ -1,40 +1,65 @@
 package com.example.productsStore.feature.details.impl
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContent
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.productsStore.feature.details.api.DetailsEvent
+import com.example.productsStore.feature.details.api.DetailsState
+import com.example.productsStore.feature.details.impl.state.DetailsStateContent
+import com.example.productsStore.feature.details.impl.state.DetailsStateError
+import com.example.productsStore.feature.details.impl.state.DetailsStateInitial
+import com.example.productsStore.feature.details.impl.state.DetailsStateLoading
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun DetailsScreen(
     id: Long,
     navigateBack: () -> Unit,
 ) {
+    val viewModel: DetailsViewModel = koinViewModel()
+    LaunchedEffect(Unit) {
+        viewModel.onEvent(DetailsEvent.LoadProductById(id))
+    }
+    DetailsScreenUi(id, navigateBack, viewModel)
+}
+
+@Composable
+internal fun DetailsScreenUi(
+    id: Long,
+    navigateBack: () -> Unit,
+    viewModel: DetailsViewModel,
+) {
+
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        contentWindowInsets = WindowInsets.safeContent
+        contentWindowInsets = WindowInsets.safeContent,
+        containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
-        Row(
+        Box(
             modifier = Modifier
                 .padding(padding)
-                .background(Color.Blue.copy(0.6f))
-                .fillMaxWidth()
-                .clickable {
-                    navigateBack()
-                },
+                .fillMaxSize(),
         ) {
-            Text(
-                text = "Details: $id",
-            )
+            when (val currentState = state) {
+                is DetailsState.Content -> DetailsStateContent(currentState.content) {
+                    navigateBack()
+                }
+
+                is DetailsState.Error -> DetailsStateError(currentState.message)
+                DetailsState.Initial -> DetailsStateInitial()
+                DetailsState.Loading -> DetailsStateLoading()
+            }
         }
     }
 }
