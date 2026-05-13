@@ -6,6 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.productsStore.core.ui.theme.ProductStoreTheme
 import com.example.productsStore.feature.main.MainScreen
+import com.example.productsStore.navigation.NavigationRoot
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,7 +14,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContent {
             ProductStoreTheme() {
-                MainScreen()
+                NavigationRoot()
             }
         }
     }
