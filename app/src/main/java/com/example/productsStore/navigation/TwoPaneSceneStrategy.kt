@@ -1,8 +1,8 @@
 package com.example.productsStore.navigation
 
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
-import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavEntry
+import androidx.navigation3.runtime.NavMetadataKey
+import androidx.navigation3.runtime.metadata
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
@@ -15,25 +15,38 @@ class TwoPaneSceneStrategy<T : Any>(
 
     override fun SceneStrategyScope<T>.calculateScene(entries: List<NavEntry<T>>): Scene<T>? {
 
-        if(!windowSizeClass.isWidthAtLeastBreakpoint(WIDTH_DP_MEDIUM_LOWER_BOUND)) {
+        if (!windowSizeClass.isWidthAtLeastBreakpoint(WIDTH_DP_MEDIUM_LOWER_BOUND)) {
             return null
         }
 
-        val lastTwoEntries = entries.takeLast(2)
-        val hasTwoPaneKey = lastTwoEntries.all {
-            it.metadata.containsKey(TwoPaneScene.TWO_PANE_KEY) && it.metadata[TwoPaneScene.TWO_PANE_KEY] == true
+        val mainEntry = entries.findLast {
+            it.metadata.contains(MainKey.toString())
+        } ?: return null
+
+        val detailEntry = entries.lastOrNull()?.takeIf {
+            it.metadata.contains(DetailsKey.toString())
         }
 
-        return if (lastTwoEntries.size == 2 && hasTwoPaneKey) {
-            val firstEntry = lastTwoEntries.first()
-            val secondEntry = lastTwoEntries.last()
+        val sceneKey = mainEntry.contentKey
 
-            TwoPaneScene(
-                key = firstEntry.contentKey to secondEntry.contentKey,
-                previousEntries = entries.dropLast(1),
-                firstEntry = firstEntry,
-                secondEntry = secondEntry
-            )
-        } else null
+        return TwoPaneScene(
+            key = sceneKey,
+            previousEntries = entries.dropLast(1),
+            mainEntry = mainEntry,
+            detailsEntry = detailEntry
+        )
+    }
+
+    object MainKey : NavMetadataKey<Boolean>
+    object DetailsKey : NavMetadataKey<Boolean>
+    companion object {
+
+        fun mainPane() = metadata {
+            put(MainKey, true)
+        }
+
+        fun detailPane() = metadata {
+            put(DetailsKey, true)
+        }
     }
 }
