@@ -1,9 +1,7 @@
 package com.example.productsStore
 
 import android.app.Application
-import com.example.productsStore.di.dataModule
-import com.example.productsStore.di.networkModule
-import com.example.productsStore.di.viewModelModule
+import com.example.productsStore.di.appModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -14,7 +12,7 @@ class App : Application() {
         startKoin {
             androidLogger()
             androidContext(this@App)
-            modules(viewModelModule, dataModule, networkModule)
+            modules(appModule)
         }
     }
 }

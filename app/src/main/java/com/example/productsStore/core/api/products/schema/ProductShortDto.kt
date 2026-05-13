@@ -10,4 +10,5 @@ data class ProductShortDto(
     @SerialName("price") val price: Double? = null,
     @SerialName("brand") val brand: String? = null,
     @SerialName("images") val images: List<String>? = null,
+    @SerialName("thumbnail") val thumbnail: String? = null,
 )

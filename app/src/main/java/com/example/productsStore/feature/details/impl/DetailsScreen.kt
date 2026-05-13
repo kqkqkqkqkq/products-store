@@ -1,4 +1,4 @@
-package com.example.productsStore.feature.details
+package com.example.productsStore.feature.details.impl
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

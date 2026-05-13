@@ -7,7 +7,7 @@ import com.example.productsStore.core.data.products.mapper.toProductShort
 import com.example.productsStore.domain.model.ProductDetails
 import com.example.productsStore.domain.model.ProductShort
 import com.example.productsStore.domain.model.ProductsPage
-import com.example.productsStore.feature.main.api.model.ProductDetailsUio
+import com.example.productsStore.feature.details.api.model.ProductDetailsUio
 import com.example.productsStore.feature.main.api.model.ProductShortUio
 import com.example.productsStore.feature.main.api.model.ProductsPageUio
 
@@ -28,6 +28,7 @@ internal fun ProductShort.toProductShortUio() = ProductShortUio(
     price = price ?: 0.0,
     brand = brand.orEmpty(),
     images = images.orEmpty(),
+    thumbnail = thumbnail.orEmpty(),
 )
 
 internal fun ProductsPage.toProductsPageUio() = ProductsPageUio(

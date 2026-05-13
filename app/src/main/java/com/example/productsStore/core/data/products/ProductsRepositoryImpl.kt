@@ -12,9 +12,9 @@ class ProductsRepositoryImpl(
     private val api: ProductsApi,
     private val dispatcherProvider: DispatcherProvider,
 ) : ProductsRepository {
-    override suspend fun getProductsPage() = runSuspendCatching {
+    override suspend fun getProductsPage(skip: Int, limit: Int) = runSuspendCatching {
         withContext(dispatcherProvider.io) {
-            api.getProductsPage().toProductsPage()
+            api.getProductsPage(skip, limit).toProductsPage()
         }
     }
 

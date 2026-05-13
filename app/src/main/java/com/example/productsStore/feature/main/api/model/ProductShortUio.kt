@@ -6,4 +6,5 @@ data class ProductShortUio(
     val price: Double,
     val brand: String,
     val images: List<String>,
+    val thumbnail: String,
 )

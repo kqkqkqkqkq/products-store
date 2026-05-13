@@ -20,17 +20,29 @@ class MainViewModel(
     private val _state = MutableStateFlow<MainState>(MainState.Initial)
     val state = _state.asStateFlow()
 
+    init {
+        getProducts()
+    }
+
     fun onEvent(event: MainEvent) {
         when (event) {
             MainEvent.GetProducts -> getProducts()
         }
     }
 
+    // TODO("add pagination")
     private fun getProducts() {
         viewModelScope.launch(dispatcherProvider.default) {
             _state.emit(MainState.Loading)
             repository.getProductsPage().onSuccess { page ->
-                _state.emit(MainState.Content(MainContent(products = page.products.map { it.toProductShortUio() })))
+                _state.emit(MainState.Content(
+                    MainContent(
+                        currentSkip = page.skip,
+                        currentLimit = page.limit,
+                        currentTotal = page.total,
+                        products = page.products.map { it.toProductShortUio() })
+                )
+                )
             }.onFailure { e ->
                 _state.emit(MainState.Error(e.message))
             }

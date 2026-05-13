@@ -24,6 +24,7 @@ internal fun ProductShortDto.toProductShort() = ProductShort(
     price = price,
     brand = brand,
     images = images,
+    thumbnail = thumbnail,
 )
 
 internal fun ProductsPageDto.toProductsPage() = ProductsPage(

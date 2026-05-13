@@ -5,12 +5,17 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContent
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.productsStore.core.ui.modifiers.meshGradient
 import com.example.productsStore.feature.main.api.MainEvent
 import com.example.productsStore.feature.main.api.MainState
 import com.example.productsStore.feature.main.impl.state.MainStateContent
@@ -21,13 +26,10 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun MainScreen(
+    viewModel: MainViewModel = koinViewModel(),
     navigateToDetails: (Long) -> Unit,
 ) {
-    val mainViewModel = koinViewModel<MainViewModel>()
-    LaunchedEffect(Unit) {
-        mainViewModel.onEvent(MainEvent.GetProducts)
-    }
-    MainScreenUi(mainViewModel, navigateToDetails)
+    MainScreenUi(viewModel, navigateToDetails)
 }
 
 @Composable
@@ -41,18 +43,19 @@ internal fun MainScreenUi(
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets.safeContent,
+        containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         Box(
             modifier = Modifier
                 .padding(padding)
-                .fillMaxSize()
+                .fillMaxSize(),
         ) {
             when (val currentState = state) {
                 is MainState.Content -> MainStateContent(currentState.content) { id ->
                     navigateToDetails(id)
                 }
 
-                is MainState.Error -> MainStateError()
+                is MainState.Error -> MainStateError(currentState.message)
                 MainState.Initial -> MainStateInitial()
                 MainState.Loading -> MainStateLoading()
             }

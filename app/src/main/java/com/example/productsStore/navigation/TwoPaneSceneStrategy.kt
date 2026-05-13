@@ -33,7 +33,7 @@ class TwoPaneSceneStrategy<T : Any>(
             key = sceneKey,
             previousEntries = entries.dropLast(1),
             mainEntry = mainEntry,
-            detailsEntry = detailEntry
+            detailsEntry = detailEntry,
         )
     }
 
