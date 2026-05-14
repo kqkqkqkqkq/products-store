@@ -1,25 +1,18 @@
 package com.example.productsStore.feature.main.impl
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContent
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.productsStore.core.ui.modifiers.meshGradient
 import com.example.productsStore.feature.main.api.MainEvent
 import com.example.productsStore.feature.main.api.MainState
 import com.example.productsStore.feature.main.impl.state.MainStateContent
@@ -44,11 +37,13 @@ internal fun MainScreenUi(
 
     val state by viewModel.state.collectAsStateWithLifecycle()
     val pullToRefreshState = rememberPullToRefreshState()
+
+
     val isRefreshing = state is MainState.Loading
 
     PullToRefreshBox(
         isRefreshing = isRefreshing,
-        onRefresh = { viewModel.onEvent(MainEvent.GetProducts) },
+        onRefresh = { viewModel.onEvent(MainEvent.LoadFirstPage) },
         modifier = Modifier,
         state = pullToRefreshState,
         contentAlignment = Alignment.Center,
@@ -62,25 +57,19 @@ internal fun MainScreenUi(
             )
         }
     ) {
-        Scaffold(
+        Box(
             modifier = Modifier.fillMaxSize(),
-            contentWindowInsets = WindowInsets.safeContent,
-            containerColor = MaterialTheme.colorScheme.background,
-        ) { padding ->
-            Box(
-                modifier = Modifier
-                    .padding(padding)
-                    .fillMaxSize(),
-            ) {
-                when (val currentState = state) {
-                    is MainState.Content -> MainStateContent(currentState.content) { id ->
-                        navigateToDetails(id)
-                    }
+        ) {
+            when (val currentState = state) {
+                is MainState.Content -> MainStateContent(
+                    content = currentState.content,
+                    navigateToDetails = navigateToDetails,
+                    loadNextPage = { viewModel.onEvent(MainEvent.LoadNextPage) }
+                )
 
-                    is MainState.Error -> MainStateError(currentState.message)
-                    MainState.Initial -> MainStateInitial()
-                    MainState.Loading -> MainStateLoading()
-                }
+                is MainState.Error -> MainStateError(currentState.message)
+                MainState.Initial -> MainStateInitial()
+                MainState.Loading -> MainStateLoading()
             }
         }
     }

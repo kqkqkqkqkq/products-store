@@ -6,3 +6,8 @@ sealed class MainState {
     data class Error(val message: String?) : MainState()
     data class Content(val content: MainContent) : MainState()
 }
+
+fun MainState.getContent() = when (this) {
+    is MainState.Content -> this.content
+    else -> throw IllegalStateException("Invalid state")
+}
