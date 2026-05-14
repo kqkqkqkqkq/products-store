@@ -75,4 +75,6 @@ dependencies {
 
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+
+    implementation("androidx.paging:paging-compose:3.3.0-alpha05")  
 }
