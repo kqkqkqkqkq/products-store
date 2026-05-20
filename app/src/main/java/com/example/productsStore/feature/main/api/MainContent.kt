@@ -8,4 +8,5 @@ data class MainContent(
     val total: Int,
     val products: List<ProductShortUio>,
     val error: String?,
+    val isRefreshing: Boolean,
 )

@@ -9,5 +9,5 @@ sealed class MainState {
 
 fun MainState.getContent() = when (this) {
     is MainState.Content -> this.content
-    else -> throw IllegalStateException("Invalid state")
+    else -> null
 }

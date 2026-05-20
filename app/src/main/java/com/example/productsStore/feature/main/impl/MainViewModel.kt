@@ -29,7 +29,7 @@ class MainViewModel(
         when (event) {
             MainEvent.LoadFirstPage -> loadFirstPage()
             MainEvent.LoadNextPage -> loadNextPage()
-            MainEvent.Refresh -> loadFirstPage()
+            MainEvent.Refresh -> refresh()
         }
     }
 
@@ -45,6 +45,7 @@ class MainViewModel(
                             total = page.total,
                             products = page.products.map { it.toProductShortUio() },
                             error = null,
+                            isRefreshing = false,
                         )
                     )
                 )
@@ -55,7 +56,7 @@ class MainViewModel(
     }
 
     private fun loadNextPage() {
-        val content = _state.value.getContent()
+        val content = requireNotNull(_state.value.getContent())
 
         if (content.products.size >= content.total) return
 
@@ -74,11 +75,42 @@ class MainViewModel(
                             products = products,
                             skip = skip + page.products.size,
                             error = null,
+                            isRefreshing = false,
                         )
                     )
                 )
             }.onFailure { e ->
                 _state.emit(MainState.Content(content.copy(error = e.message)))
+            }
+        }
+    }
+
+    private fun refresh() {
+        val content = requireNotNull(_state.value.getContent())
+        viewModelScope.launch(dispatcherProvider.default) {
+            _state.emit(MainState.Content(content.copy(isRefreshing = true)))
+            repository.getProductsPage().onSuccess { page ->
+                _state.emit(
+                    MainState.Content(
+                        MainContent(
+                            skip = page.skip,
+                            limit = page.limit,
+                            total = page.total,
+                            products = page.products.map { it.toProductShortUio() },
+                            error = null,
+                            isRefreshing = false,
+                        )
+                    )
+                )
+            }.onFailure { e ->
+                _state.emit(
+                    MainState.Content(
+                        content.copy(
+                            error = e.message,
+                            isRefreshing = false,
+                        )
+                    )
+                )
             }
         }
     }
