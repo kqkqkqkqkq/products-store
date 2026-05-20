@@ -8,14 +8,16 @@ import com.example.productsStore.core.database.DATABASE_NAME
 import com.example.productsStore.core.database.ProductStoreRoomDatabase
 import com.example.productsStore.core.database.cart.CartDao
 import com.example.productsStore.core.database.products.cache.ProductCacheDao
+import com.example.productsStore.data.cart.CartRepositoryImpl
 import com.example.productsStore.data.products.ProductsRepositoryImpl
+import com.example.productsStore.domain.cart.CartRepository
 import com.example.productsStore.domain.products.ProductsRepository
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import org.koin.dsl.module
 import java.util.concurrent.TimeUnit
 
-private val networkModule = module {
+private val networkModule = module(createdAtStart = true) {
     single<Json> {
         Json {
             ignoreUnknownKeys = true
@@ -38,7 +40,7 @@ private val networkModule = module {
     }
 }
 
-private val databaseModule = module {
+private val databaseModule = module(createdAtStart = true) {
     single<ProductStoreRoomDatabase> {
         Room
             .databaseBuilder(
@@ -62,4 +64,5 @@ private val databaseModule = module {
 val dataModule = module {
     includes(networkModule, databaseModule)
     single<ProductsRepository> { ProductsRepositoryImpl(get(), get()) }
+    single<CartRepository> { CartRepositoryImpl(get(), get()) }
 }

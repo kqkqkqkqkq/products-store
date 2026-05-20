@@ -5,6 +5,6 @@ import ru.koroutines.provider.DefaultDispatcherProvider
 import ru.koroutines.provider.DispatcherProvider
 
 val appModule = module {
-    includes(dataModule, viewModelModule)
+    includes(dataModule, domainModule, presentationModule)
     single<DispatcherProvider> { DefaultDispatcherProvider() }
 }

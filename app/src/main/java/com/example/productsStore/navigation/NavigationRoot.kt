@@ -16,7 +16,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.example.productsStore.core.ui.component.BottomNavigationBar
+import com.example.productsStore.core.ui.component.navigation.bars.bottom.BottomNavigationBar
 import com.example.productsStore.feature.cart.main.impl.CartMainScreen
 import com.example.productsStore.feature.products.details.impl.ProductsDetailsScreen
 import com.example.productsStore.feature.products.main.impl.ProductsMainScreen

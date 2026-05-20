@@ -7,7 +7,6 @@ import kotlinx.serialization.Serializable
 
 sealed interface ScreenObject: NavKey {
     @Serializable data class ProductDetailsScreenObject(val id: Long) : ScreenObject
-    @Serializable data class CartDetailsScreenObject(val id: Long): ScreenObject
     sealed interface BottomScreen: ScreenObject {
         val iconRes: Int
         val labelRes: Int

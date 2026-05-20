@@ -2,7 +2,12 @@
     <string name="app_name">ProductsStore</string>
     <string name="empty_details">Select an item to view details</string>
     <string name="loading">Loading...</string>
+    <string name="create">Create</string>
+    <string name="close">Close</string>
+    <string name="create_new_cart">Create new cart</string>
+    <string name="cart_title_hint">Cart title</string>
     <string name="unknown_error">Unknown error</string>
     <string name="products_screen_title">Store</string>
     <string name="cart_screen_title">Cart</string>
+    <string name="cart_empty">This cart is empty</string>
 </resources>

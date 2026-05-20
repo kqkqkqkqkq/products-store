@@ -1,4 +1,4 @@
-package com.example.productsStore.core.ui.component
+package com.example.productsStore.core.ui.component.navigation.bars.bottom
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -24,6 +24,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.productsStore.navigation.ScreenObject
 
+val NAVIGATION_BAR_HEIGHT = 48.dp
+val NAVIGATION_BAR_PADDING = 12.dp
+
 @Composable
 fun BottomNavigationBarItem(
     screen: ScreenObject.BottomScreen,
@@ -37,7 +40,7 @@ fun BottomNavigationBarItem(
 
     Box(
         modifier = modifier
-            .height(48.dp)
+            .height(NAVIGATION_BAR_HEIGHT)
             .clip(CircleShape)
             .background(backgroundColor)
             .clickable {
@@ -46,7 +49,7 @@ fun BottomNavigationBarItem(
     ) {
         Row(
             modifier = Modifier
-                .padding(12.dp),
+                .padding(NAVIGATION_BAR_PADDING),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {

@@ -16,14 +16,21 @@ interface CartDao {
 
     @Transaction
     @Query("SELECT * FROM $CART_TABLE_NAME")
-    fun getCartWithProducts(): List<CartWithProductsDbo>
+    suspend fun getCartWithProducts(): List<CartWithProductsDbo>
+
+    @Transaction
+    @Query("SELECT * FROM $CART_TABLE_NAME WHERE id = :id")
+    suspend fun getCartWithProductsById(id: Long): CartWithProductsDbo?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertProductToCart(product: CartProductDbo): Long
+    suspend fun insertProductToCart(products: List<CartProductDbo>): List<Long>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertCart(cart: CartDbo): Long
+    suspend fun insertCart(cart: CartDbo): Long
 
     @Delete
-    fun deleteProductFromCart(product: CartProductDbo)
+    suspend fun deleteProductFromCart(product: CartProductDbo)
+
+    @Delete
+    suspend fun deleteCart(cart: CartDbo)
 }

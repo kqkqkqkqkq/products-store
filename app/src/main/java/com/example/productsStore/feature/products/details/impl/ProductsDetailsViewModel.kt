@@ -3,6 +3,7 @@ package com.example.productsStore.feature.products.details.impl
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.productsStore.domain.products.ProductsRepository
+import com.example.productsStore.domain.products.usecase.GetProductByIdUseCase
 import com.example.productsStore.feature.products.details.api.ProductsDetailsContent
 import com.example.productsStore.feature.products.details.api.ProductsDetailsEvent
 import com.example.productsStore.feature.products.details.api.ProductsDetailsState
@@ -13,7 +14,7 @@ import kotlinx.coroutines.launch
 import ru.koroutines.provider.DispatcherProvider
 
 class ProductsDetailsViewModel(
-    private val repository: ProductsRepository,
+    private val getProductByIdUseCase: GetProductByIdUseCase,
     private val dispatcherProvider: DispatcherProvider,
 ): ViewModel() {
 
@@ -29,7 +30,7 @@ class ProductsDetailsViewModel(
     private fun loadProductById(id: Long) {
         viewModelScope.launch(dispatcherProvider.default) {
             _state.emit(ProductsDetailsState.Loading)
-            repository.getProductById(id).onSuccess { product ->
+            getProductByIdUseCase(id).onSuccess { product ->
                 _state.emit(ProductsDetailsState.Content(ProductsDetailsContent(product.toProductDetailsUio())))
             }.onFailure { e ->
                 _state.emit(ProductsDetailsState.Error(e.message))

@@ -10,7 +10,7 @@ internal const val CART_TABLE_NAME = "cart"
 data class CartDbo(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "id")
-    val id: Long,
+    val id: Long?,
     @ColumnInfo(name = "title")
-    val title: String,
+    val title: String?,
 )

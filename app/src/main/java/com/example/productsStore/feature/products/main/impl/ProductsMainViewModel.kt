@@ -3,6 +3,7 @@ package com.example.productsStore.feature.products.main.impl
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.productsStore.domain.products.ProductsRepository
+import com.example.productsStore.domain.products.usecase.GetProductsPageUseCase
 import com.example.productsStore.feature.products.main.api.ProductsMainContent
 import com.example.productsStore.feature.products.main.api.ProductsMainEvent
 import com.example.productsStore.feature.products.main.api.ProductsMainState
@@ -14,7 +15,7 @@ import kotlinx.coroutines.launch
 import ru.koroutines.provider.DispatcherProvider
 
 class ProductsMainViewModel(
-    private val repository: ProductsRepository,
+    private val getProductsPageUseCase: GetProductsPageUseCase,
     private val dispatcherProvider: DispatcherProvider,
 ) : ViewModel() {
 
@@ -36,7 +37,7 @@ class ProductsMainViewModel(
     private fun loadFirstPage() {
         viewModelScope.launch(dispatcherProvider.default) {
             _state.emit(ProductsMainState.Loading)
-            repository.getProductsPage().onSuccess { page ->
+            getProductsPageUseCase().onSuccess { page ->
                 _state.emit(
                     ProductsMainState.Content(
                         ProductsMainContent(
@@ -64,7 +65,7 @@ class ProductsMainViewModel(
         val limit = minOf(content.limit, content.total - skip)
 
         viewModelScope.launch(dispatcherProvider.default) {
-            repository.getProductsPage(
+            getProductsPageUseCase(
                 skip = skip,
                 limit = limit,
             ).onSuccess { page ->
@@ -89,7 +90,7 @@ class ProductsMainViewModel(
         val content = requireNotNull(_state.value.getContent()) // TODO("crash in refreshing from error state")
         viewModelScope.launch(dispatcherProvider.default) {
             _state.emit(ProductsMainState.Content(content.copy(isRefreshing = true)))
-            repository.getProductsPage().onSuccess { page ->
+            getProductsPageUseCase().onSuccess { page ->
                 _state.emit(
                     ProductsMainState.Content(
                         ProductsMainContent(

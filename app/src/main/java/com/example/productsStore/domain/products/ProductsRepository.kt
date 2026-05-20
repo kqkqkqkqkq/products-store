@@ -4,6 +4,6 @@ import com.example.productsStore.domain.products.model.ProductDetails
 import com.example.productsStore.domain.products.model.ProductsPage
 
 interface ProductsRepository {
-    suspend fun getProductsPage(skip: Int = 0, limit: Int = 30): Result<ProductsPage>
-    suspend fun getProductById(id: Long): Result<ProductDetails>
+    suspend fun getProductsPage(skip: Int, limit: Int): ProductsPage
+    suspend fun getProductById(id: Long): ProductDetails
 }
