@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.room)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -30,6 +32,7 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
@@ -38,6 +41,17 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
+
+    testOptions {
+        unitTests.all {
+            it.useJUnitPlatform()
+        }
+        animationsDisabled = true
     }
 }
 
@@ -58,12 +72,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-
     implementation(platform(libs.koin.bom))
     implementation(libs.bundles.koin)
-    testImplementation(libs.koin.test)
 
     implementation(libs.bundles.navigation)
 
@@ -76,5 +86,38 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
 
-    implementation("androidx.paging:paging-compose:3.3.0-alpha05")  
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
+    annotationProcessor(libs.room.compiler)
+
+    // Testing
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.koin.test)
+    testImplementation(libs.kotlinx.coroutines.test)
+
+    androidTestImplementation(libs.kaspresso.compose.support)
+    androidTestImplementation(libs.core.ktx)
+    // WireMock
+    debugImplementation(libs.androidx.core)
+    androidTestImplementation(libs.httpclient.android)
+    androidTestImplementation("com.github.tomakehurst:wiremock-standalone:2.27.2") {
+        exclude(group = "org.apache.httpcomponents", module = "httpclient")
+    }
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.espresso.intents)
+    androidTestImplementation(libs.kaspresso)
+
+    testImplementation(libs.junit.jupiter.params)
+    testImplementation(libs.junit)
+    testImplementation(libs.junit.jupiter.api)
+    testImplementation(libs.kotlin.test)
+    // Kotest
+    testImplementation(libs.kotest.runner.junit5)
+    testImplementation(libs.kotest.assertions.core)
+    testImplementation(libs.kotest.runner.junit5.jvm)
+
+
+
 }
