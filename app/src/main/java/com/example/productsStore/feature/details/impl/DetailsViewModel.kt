@@ -2,7 +2,7 @@ package com.example.productsStore.feature.details.impl
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.productsStore.domain.ProductsRepository
+import com.example.productsStore.domain.products.ProductsRepository
 import com.example.productsStore.feature.details.api.DetailsContent
 import com.example.productsStore.feature.details.api.DetailsEvent
 import com.example.productsStore.feature.details.api.DetailsState

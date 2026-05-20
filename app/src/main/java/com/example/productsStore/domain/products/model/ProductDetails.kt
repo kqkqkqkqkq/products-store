@@ -1,4 +1,4 @@
-package com.example.productsStore.domain.model
+package com.example.productsStore.domain.products.model
 
 data class ProductDetails(
     val id: Long?,

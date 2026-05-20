@@ -33,6 +33,8 @@ ksp = "2.3.6"
 
 room = "2.8.4"
 
+kotlinXdateTime = "0.7.1"
+
 # Testing
 kotestRunnerJunit5 = "5.13.4"
 uiTestJunit4 = "1.11.1"
@@ -70,6 +72,8 @@ androidx-compose-ui = { module = "androidx.compose.ui:ui" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+# Kotlinx DateTime
+kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinXdateTime" }
 # Koin
 koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koinBom" }
 koin-core = { module = "io.insert-koin:koin-core" }

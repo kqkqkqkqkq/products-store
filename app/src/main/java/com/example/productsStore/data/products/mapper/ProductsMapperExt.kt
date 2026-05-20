@@ -1,11 +1,11 @@
-package com.example.productsStore.core.data.products.mapper
+package com.example.productsStore.data.products.mapper
 
 import com.example.productsStore.core.api.products.schema.ProductDetailsDto
 import com.example.productsStore.core.api.products.schema.ProductShortDto
 import com.example.productsStore.core.api.products.schema.ProductsPageDto
-import com.example.productsStore.domain.model.ProductDetails
-import com.example.productsStore.domain.model.ProductShort
-import com.example.productsStore.domain.model.ProductsPage
+import com.example.productsStore.domain.products.model.ProductDetails
+import com.example.productsStore.domain.products.model.ProductShort
+import com.example.productsStore.domain.products.model.ProductsPage
 
 internal fun ProductDetailsDto.toProductDetails() = ProductDetails(
     id = id,

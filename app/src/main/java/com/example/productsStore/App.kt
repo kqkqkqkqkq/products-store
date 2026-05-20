@@ -10,6 +10,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         startKoin {
+            allowOverride(false)
             androidLogger()
             androidContext(this@App)
             modules(appModule)

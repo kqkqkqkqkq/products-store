@@ -1,6 +1,6 @@
 package com.example.productsStore.feature.details.api.mapper
 
-import com.example.productsStore.domain.model.ProductDetails
+import com.example.productsStore.domain.products.model.ProductDetails
 import com.example.productsStore.feature.details.api.model.ProductDetailsUio
 
 internal fun ProductDetails.toProductDetailsUio() = ProductDetailsUio(

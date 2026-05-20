@@ -2,7 +2,7 @@ package com.example.productsStore.feature.main.impl
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.productsStore.domain.ProductsRepository
+import com.example.productsStore.domain.products.ProductsRepository
 import com.example.productsStore.feature.main.api.MainContent
 import com.example.productsStore.feature.main.api.MainEvent
 import com.example.productsStore.feature.main.api.MainState
@@ -86,7 +86,7 @@ class MainViewModel(
     }
 
     private fun refresh() {
-        val content = requireNotNull(_state.value.getContent())
+        val content = requireNotNull(_state.value.getContent()) // TODO("crash in refreshing from error state")
         viewModelScope.launch(dispatcherProvider.default) {
             _state.emit(MainState.Content(content.copy(isRefreshing = true)))
             repository.getProductsPage().onSuccess { page ->

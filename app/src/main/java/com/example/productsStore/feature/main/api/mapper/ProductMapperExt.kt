@@ -1,8 +1,8 @@
 package com.example.productsStore.feature.main.api.mapper
 
-import com.example.productsStore.domain.model.ProductDetails
-import com.example.productsStore.domain.model.ProductShort
-import com.example.productsStore.domain.model.ProductsPage
+import com.example.productsStore.domain.products.model.ProductDetails
+import com.example.productsStore.domain.products.model.ProductShort
+import com.example.productsStore.domain.products.model.ProductsPage
 import com.example.productsStore.feature.details.api.model.ProductDetailsUio
 import com.example.productsStore.feature.main.api.model.ProductShortUio
 import com.example.productsStore.feature.main.api.model.ProductsPageUio

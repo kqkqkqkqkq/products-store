@@ -1,9 +1,9 @@
-package com.example.productsStore.core.data.products
+package com.example.productsStore.data.products
 
 import com.example.productsStore.core.api.products.ProductsApi
-import com.example.productsStore.core.data.products.mapper.toProductDetails
-import com.example.productsStore.core.data.products.mapper.toProductsPage
-import com.example.productsStore.domain.ProductsRepository
+import com.example.productsStore.data.products.mapper.toProductDetails
+import com.example.productsStore.data.products.mapper.toProductsPage
+import com.example.productsStore.domain.products.ProductsRepository
 import kotlinx.coroutines.withContext
 import ru.koroutines.provider.DispatcherProvider
 import ru.koroutines.runSuspendCatching
