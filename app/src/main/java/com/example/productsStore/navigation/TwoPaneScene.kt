@@ -11,7 +11,7 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.Scene
-import com.example.productsStore.feature.details.impl.EmptyDetails
+import com.example.productsStore.feature.products.details.impl.ProductsEmptyDetails
 
 class TwoPaneScene<T : Any>(
     override val key: Any,
@@ -27,7 +27,7 @@ class TwoPaneScene<T : Any>(
                     mainEntry.Content()
                 }
                 Box(modifier = Modifier.weight(0.6f)) {
-                    detailsEntry?.Content() ?: EmptyDetails()
+                    detailsEntry?.Content() ?: ProductsEmptyDetails()
                 }
             }
         }
@@ -40,9 +40,4 @@ fun <T : Any> rememberTwoPaneSceneStrategy(): TwoPaneSceneStrategy<T> {
     return remember(windowSizeClass) {
         TwoPaneSceneStrategy(windowSizeClass)
     }
-}
-
-fun NavBackStack<NavKey>.addDetail(detailRoute: ScreenObject.DetailsScreenObject) {
-    removeIf { it is ScreenObject.DetailsScreenObject }
-    add(detailRoute)
 }

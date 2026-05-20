@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "6f1e6bc3f8d3abb7586796243741e4f6",
+    "identityHash": "8f4ff58a248a5e25edcd63f3029cdaa8",
     "entities": [
       {
         "tableName": "products_cache",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT, `description` TEXT, `rating` REAL, `price` REAL, `weight` REAL, `availabilityStatus` TEXT, `warrantyInformation` TEXT)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `title` TEXT, `description` TEXT, `rating` REAL, `price` REAL, `weight` REAL, `availabilityStatus` TEXT, `warrantyInformation` TEXT, `inserted_at` TEXT NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -47,18 +47,24 @@
             "fieldPath": "warrantyInformation",
             "columnName": "warrantyInformation",
             "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "insertedAt",
+            "columnName": "inserted_at",
+            "affinity": "TEXT",
+            "notNull": true
           }
         ],
         "primaryKey": {
-          "autoGenerate": true,
+          "autoGenerate": false,
           "columnNames": [
             "id"
           ]
         }
       },
       {
-        "tableName": "products",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT, `description` TEXT, `rating` REAL, `price` REAL, `weight` REAL, `availabilityStatus` TEXT, `warrantyInformation` TEXT)",
+        "tableName": "cart_products",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `title` TEXT, `description` TEXT, `rating` REAL, `price` REAL, `weight` REAL, `availabilityStatus` TEXT, `warrantyInformation` TEXT, `cart_id` INTEGER NOT NULL, `quantity` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -99,6 +105,42 @@
             "fieldPath": "warrantyInformation",
             "columnName": "warrantyInformation",
             "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cartId",
+            "columnName": "cart_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantity",
+            "columnName": "quantity",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "cart",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -111,7 +153,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6f1e6bc3f8d3abb7586796243741e4f6')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8f4ff58a248a5e25edcd63f3029cdaa8')"
     ]
   }
 }

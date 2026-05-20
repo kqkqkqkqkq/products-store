@@ -1,15 +1,15 @@
 package com.example.productsStore.di
 
-import com.example.productsStore.feature.details.impl.DetailsViewModel
-import com.example.productsStore.feature.main.impl.MainViewModel
+import com.example.productsStore.feature.products.details.impl.ProductsDetailsViewModel
+import com.example.productsStore.feature.products.main.impl.ProductsMainViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val viewModelModule = module {
-    viewModel<MainViewModel> {
-        MainViewModel(get(), get())
+    viewModel<ProductsMainViewModel> {
+        ProductsMainViewModel(get(), get())
     }
-    viewModel<DetailsViewModel> {
-        DetailsViewModel(get(), get())
+    viewModel<ProductsDetailsViewModel> {
+        ProductsDetailsViewModel(get(), get())
     }
 }
