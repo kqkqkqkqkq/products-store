@@ -17,5 +17,7 @@ data class ProductDetailsCacheDbo(
     @ColumnInfo(name = "weight") val weight: Double?,
     @ColumnInfo(name = "availabilityStatus") val availabilityStatus: String?,
     @ColumnInfo(name = "warrantyInformation") val warrantyInformation: String?,
+    @ColumnInfo(name = "brand") val brand: String?,
+    @ColumnInfo(name = "thumbnail") val thumbnail: String?,
     @ColumnInfo(name = "inserted_at") val insertedAt: LocalDateTime,
 )

@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "fa827f8bd0db83c4ad407c0bdd536755",
+    "identityHash": "4d3f85705a0a44f788054f62851549a4",
     "entities": [
       {
         "tableName": "products_cache",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `title` TEXT, `description` TEXT, `rating` REAL, `price` REAL, `weight` REAL, `availabilityStatus` TEXT, `warrantyInformation` TEXT, `inserted_at` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER, `title` TEXT, `description` TEXT, `rating` REAL, `price` REAL, `weight` REAL, `availabilityStatus` TEXT, `warrantyInformation` TEXT, `brand` TEXT, `thumbnail` TEXT, `inserted_at` TEXT NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -46,6 +46,16 @@
           {
             "fieldPath": "warrantyInformation",
             "columnName": "warrantyInformation",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "brand",
+            "columnName": "brand",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "thumbnail",
+            "columnName": "thumbnail",
             "affinity": "TEXT"
           },
           {
@@ -151,7 +161,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fa827f8bd0db83c4ad407c0bdd536755')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4d3f85705a0a44f788054f62851549a4')"
     ]
   }
 }

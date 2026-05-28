@@ -63,6 +63,6 @@ private val databaseModule = module(createdAtStart = true) {
 
 val dataModule = module {
     includes(networkModule, databaseModule)
-    single<ProductsRepository> { ProductsRepositoryImpl(get(), get()) }
+    single<ProductsRepository> { ProductsRepositoryImpl(get(), get(), get()) }
     single<CartRepository> { CartRepositoryImpl(get(), get()) }
 }

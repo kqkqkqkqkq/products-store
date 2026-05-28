@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +24,7 @@ fun BottomNavigationBar(
     Row(
         modifier = Modifier
             .padding(start = 64.dp, end = 64.dp, bottom = 24.dp)
+            .navigationBarsPadding()
             .height(64.dp)
             .background(MaterialTheme.colorScheme.surface, CircleShape)
             .border(
